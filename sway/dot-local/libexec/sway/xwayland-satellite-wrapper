@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+#
+# Copyright (c) 2026 Jerry Xeo
+#
+# A wrapper script that runs xwayland-satellite via Sway.
+
+exec swaymsg exec xwayland-satellite

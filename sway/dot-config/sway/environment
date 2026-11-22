@@ -1,0 +1,12 @@
+# Sway-specific environment
+#
+# To make this file take effect, the `start-sway` script from Fedora Sway Spin
+# must be used as a wrapper to launch Sway.
+#
+# Copyright (c) 2026 Jerry Xeo
+
+# Use xwayland-satellite instead of xwayland to let X11 applications support
+# HiDPI under Sway.
+export WLR_XWAYLAND="$HOME/.local/libexec/sway/xwayland-satellite-wrapper"
+
+# vim:ft=sh
