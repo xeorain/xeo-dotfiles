@@ -79,22 +79,18 @@ force_display_urgency_hint 500 ms
 mouse_warping none
 
 ### Environment variables
-#
-# NOTE:
-# * WAYLAND_DISPLAY is explicitly imported here in case services started by
-#   `systemctl --user start` in config.d/96-autostart.conf fail to start due to
-#   a missing WAYLAND_DISPLAY. Although /etc/sway/config.d/10-systemd-session.conf
-#   (from the sway-systemd package) executes the /usr/libexec/sway-systemd/session.sh
-#   script which invokes `systemctl --user import-environment` at a certain
-#   point to import some environment variables including WAYLAND_DISPLAY, there
-#   will be a race condition as Sway executes commands in parallel, and
-#   WAYLAND_DISPLAY may not yet be set when a program depending on it as a
-#   precondition is about to start.
-# * XDG_SESSION_ID is imported because some programs spawn by `systemd --user`
-#   look for it to name a PID file or lock file.
-# * XEO_SH_EXTRA_NEV_FILE is required for `systemd --user` to clean up my
+# With sway-systemd integrated, /etc/sway/config.d/10-systemd-session.conf
+# executes a session script (e.g., /usr/libexec/sway-systemd/session.sh on
+# Fedora) to import some critical environment variables (such as
+# WAYLAND_DISPLAY, DISPLAY, and XDG_DESKTOP_SESSION) into `systemd --user`.
+# Here some additional environment variables are imported for specific
+# purposes:
+# * PATH contains non-standard directories holding executable binaries.
+# * XDG_SESSION_ID is imported because some custom helper or wrapper programs
+#   spawned by `systemd --user` require it to name a PID file or a lock file.
+# * XEO_SH_EXTRA_ENV_FILE is required by `systemd --user` to clean up my
 #   personal extra environment file at logout.
-exec dbus-update-activation-environment --systemd PATH DISPLAY WAYLAND_DISPLAY XDG_SESSION_ID XEO_SH_EXTRA_ENV_FILE
+exec dbus-update-activation-environment --systemd PATH XDG_SESSION_ID XEO_SH_EXTRA_ENV_FILE
 
 ### Key bindings, binding modes and theme
 include bindings
