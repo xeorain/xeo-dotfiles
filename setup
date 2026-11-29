@@ -127,8 +127,9 @@ readonly DOTFILES_SNAPSHOT_DIR="${XDG_STATE_HOME:-${HOME}/.local/state}/xeo-dotf
 # - The "ghostty" package requires a symlink `ostype.conf` pointing to either
 #   linux.conf or macos.conf depending on the host OS.
 readonly PKG_CHECKLIST_STOW=(
-  'bash' 'bat' 'delta' 'foot' 'ghostty' 'git' 'gnupg' 'go' 'i3status-rust'
-  'kitty' 'npm' 'pip' 'sway' 'systemd' 'uv' 'xeo-utils-desktop' 'zsh'
+  'bash' 'bat' 'delta' 'fcitx5' 'foot' 'ghostty' 'git' 'gnupg' 'go'
+  'i3status-rust' 'kitty' 'npm' 'pip' 'sway' 'systemd' 'uv' 'xeo-utils-desktop'
+  'zsh'
 )
 readonly PKG_CHECKLIST_UNSTOW=(
   'bash' 'bat' 'delta' 'foot' 'ghostty' 'gnupg' 'go' 'i3status-rust' 'npm' 'pip'
@@ -589,17 +590,21 @@ preproc_for_stow() {
         bat|delta|xeo-utils-desktop|foot|ghostty|kitty)
           pkgs_need_postproc+=("${_p}")
           ;;
+        fcitx5)
+          makedir "${config_root}/${_p}" || return $?
+          makedir "${data_root}/${_p}/themes" || return $?
+          ;;
         git)
           [[ "${_joined_pkgs}" == *$'\n'delta$'\n'* ]] \
             || missing_pkgs+=("${_p}"$'\t''delta')
           ;;
-        i3status-rust)
-          [[ "${_joined_pkgs}" == *$'\n'xeo-utils-desktop$'\n'* ]] \
-            || missing_pkgs+=("${_p}"$'\t''xeo-utils-desktop')
-          ;;
         gnupg)
           makedir "${tgt_root}/.${_p}" '700' || return 1
           chmod 600 "${DOTFILES_ROOT}/gnupg/dot-gnupg/gpg-agent.conf"
+          ;;
+        i3status-rust)
+          [[ "${_joined_pkgs}" == *$'\n'xeo-utils-desktop$'\n'* ]] \
+            || missing_pkgs+=("${_p}"$'\t''xeo-utils-desktop')
           ;;
         sway)
           # Ensure 'xeo-utils-desktop' and 'i3status-rust' stowed together with
@@ -1279,6 +1284,7 @@ do_stow() {
   checkdir "${config_root}" || return $?
   checkdir "${bin_root}" || return $?
   checkdir "${libexec_root}" || return $?
+  checkdir "${data_root}" || return $?
 
   preproc_for_stow "$@" || return $?
   [[ ${#added_pkgs[@]} -gt 0 ]] && set -- "$@" "${added_pkgs[@]}"
@@ -1757,6 +1763,7 @@ main() {
   config_root="${tgt_root}/.config"
   bin_root="${tgt_root}/.local/bin"
   libexec_root="${tgt_root}/.local/libexec"
+  data_root="${tgt_root}/.local/share"
 
   say "starting setup"
   is_setup_started=1

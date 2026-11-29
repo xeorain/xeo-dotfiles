@@ -49,6 +49,21 @@
 !/environment.d/dot-config/environment.d/
 !/environment.d/dot-config/environment.d/*.conf
 
+!/fcitx5/
+!/fcitx5/dot-config/
+!/fcitx5/dot-config/fcitx5/
+!/fcitx5/dot-config/fcitx5/config
+!/fcitx5/dot-config/fcitx5/conf/
+!/fcitx5/dot-config/fcitx5/conf/*.conf
+!/fcitx5/dot-local/
+!/fcitx5/dot-local/share/
+!/fcitx5/dot-local/share/fcitx5/
+!/fcitx5/dot-local/share/fcitx5/themes
+!/fcitx5/dot-local/share/fcitx5/themes/xeorain/
+!/fcitx5/dot-local/share/fcitx5/themes/xeorain/*
+!/fcitx5/dot-local/share/fcitx5/themes/xeorain-dark/
+!/fcitx5/dot-local/share/fcitx5/themes/xeorain-dark/*
+
 !/fontconfig/
 !/fontconfig/dot-config/
 !/fontconfig/dot-config/fontconfig/
