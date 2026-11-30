@@ -59,6 +59,9 @@ zstyle ':z4x:' vi-mode 'no'
 z4x init || return
 # }}}
 
+# Load zsh-specific user functions if any.
+[[ -s "$ZDOTDIR/functions.sh" ]]  && . "$ZDOTDIR/functions.sh"
+
 # --- Extra key bindings ---------------------------------------------------{{{
 # Key bindings for executing xeo extra environment utilities, requiring
 # ~/.local/bin/xeo-util and internal helper programs in the ~/.local/libexec/xeo
