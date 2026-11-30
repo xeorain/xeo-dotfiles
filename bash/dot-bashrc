@@ -118,7 +118,7 @@ if command -v xeo-util >/dev/null 2>&1; then
   # Switch theme mode between 'dark' and 'light' for some CLI/TUI applications.
   bind -x '"\C-x\C-a": xeo-util switch-theme-mode'
   # Switch the background style between 'dark' and 'light' for Vim/Neovim.
-  bind -x '"\C-x\C-b": xeo-util switch-vim-bg'
+  bind -x '"\C-x\C-b": xeo-util switch-vim-bg && . "${XEO_SH_EXTRA_ENV_FILE}"'
 fi
 # }}}
 
