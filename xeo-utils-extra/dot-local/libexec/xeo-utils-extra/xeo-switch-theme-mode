@@ -18,7 +18,7 @@
 # NOTE: Some applications must use a specific configuration layout for this
 # script to work with them.
 
-[[ "${BASH_SOURCE[0]}" == "$0" ]] || exit
+[[ "${BASH_SOURCE[0]}" == "$0" ]] || exit 1
 
 PROGNAME="$(basename -- "$0")"
 readonly PROGNAME
@@ -45,7 +45,7 @@ check_cmd() {
 }
 
 switch_delta_theme() {
-  check_cmd 'delta' && [[ -d "${DELTA_CONFIG_DIR}/themes" ]] || return 0
+  check_cmd 'delta' && [[ -d "${DELTA_CONFIG_DIR}/themes" ]] || return $?
 
   local _envvar="DELTA_THEME_$1"
   local _curr_theme_file="${DELTA_CONFIG_DIR}/current-theme.gitconfig"
@@ -53,22 +53,25 @@ switch_delta_theme() {
   if [ -n "${!_envvar:-}" ]; then
     if [ -f "${DELTA_CONFIG_DIR}/themes/${!_envvar}.gitconfig" ]; then
       [ "$(readlink "${_curr_theme_file}")" = "themes/${!_envvar}.gitconfig" ] \
-        || ln -sf "themes/${!_envvar}.gitconfig" "${_curr_theme_file}"
+        || ln -sf "themes/${!_envvar}.gitconfig" "${_curr_theme_file}" \
+        || return $?
     else
       app_say_err 'delta' "invalid theme \e[1m${!_envvar}\e[0m"
+      return 1
     fi
   else
     app_say_err 'delta' "${_envvar} is not set"
+    return 1
   fi
 }
 
 switch_foot_theme() {
-  check_cmd foot && [[ -d "${FOOT_CONFIG_DIR}/themes" ]] || return 0
+  check_cmd foot && [[ -d "${FOOT_CONFIG_DIR}/themes" ]] || return $?
 
   local _envvar="FOOT_THEME_$1"
   local _curr_theme_file
   _curr_theme_file="${FOOT_CONFIG_DIR}/current-theme-$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]').ini" \
-    || return
+    || return $?
 
   if [ -n "${!_envvar:-}" ]; then
     if [ -f "${FOOT_CONFIG_DIR}/themes/${!_envvar}.ini" ]; then
@@ -86,9 +89,11 @@ switch_foot_theme() {
         pkill -u "${EUID}" -f "${sig}" 'foot --server'
     else
       app_say_err 'foot' "invalid theme \e[1m${!_envvar}\e[0m"
+      return 1
     fi
   else
     app_say_err 'foot' "${_envvar} is not set"
+    return 1
   fi
 }
 
@@ -106,7 +111,7 @@ switch_ghostty_theme() {
       _auto_theme_file='auto/theme.ghostty'
       ;;
     *) # unsupported platform
-      return 0
+      return 1
       ;;
   esac
 
@@ -116,9 +121,11 @@ switch_ghostty_theme() {
         && killall -SIGUSR2 ghostty
     else
       app_say_err 'ghostty' "invalid theme \e[1m${!_envvar}\e[0m"
+      return 1
     fi
   else
     app_say_err 'ghostty' "${_envvar} is not set"
+    return 1
   fi
 }
 
@@ -128,10 +135,13 @@ switch_kitty_theme() {
   local _envvar="KITTY_THEME_$1"
 
   if [ -n "${!_envvar:-}" ]; then
-    kitty +kitten themes --config-file-name='theme-loader.conf' "${!_envvar}" \
-      || app_say_err 'kitty' "invalid theme \e[1m${!_envvar}\e[0m"
+    if ! kitty +kitten themes --config-file-name='theme-loader.conf' "${!_envvar}"; then
+      app_say_err 'kitty' "invalid theme \e[1m${!_envvar}\e[0m"
+      return 1
+    fi
   else
     app_say_err 'kitty' "${_envvar} is not set"
+    return 1
   fi
 }
 
@@ -193,10 +203,10 @@ main() {
 
   case "${_choice:-}" in
     d)
-      switch_theme_mode 'DARK'
+      switch_theme_mode 'DARK' || exit $?
       ;;
     l)
-      switch_theme_mode 'LIGHT'
+      switch_theme_mode 'LIGHT' || exit $?
       ;;
     '')
       exit 0

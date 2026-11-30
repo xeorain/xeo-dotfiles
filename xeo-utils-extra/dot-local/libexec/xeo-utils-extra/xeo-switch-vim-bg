@@ -6,9 +6,9 @@
 # A xeo utlity script that switches between dark and light background styles for
 # Vim/Neovim.
 
-[[ "${BASH_SOURCE[0]}" == "$0" ]] || exit
+[[ "${BASH_SOURCE[0]}" == "$0" ]] || exit 1
 
-[[ -n "${XEO_SH_EXTRA_ENV_FILE}" && -f "${XEO_SH_EXTRA_ENV_FILE}" ]] || return
+[[ -n "${XEO_SH_EXTRA_ENV_FILE}" && -f "${XEO_SH_EXTRA_ENV_FILE}" ]] || exit 1
 
 PROGNAME="$(basename -- "$0")"
 readonly PROGNAME
@@ -78,7 +78,7 @@ main() {
       _bg='light'
       ;;
     '')
-      exit 0
+      exit 1
       ;;
     *)
       say_err "invalid choice -- '${_choice}'\n" >&2
