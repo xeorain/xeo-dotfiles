@@ -64,11 +64,29 @@ z4x init || return
 # ~/.local/bin/xeo-util and internal helper programs in the ~/.local/libexec/xeo
 # directory.
 if [[ -v commands[xeo-util] ]]; then
+  # NOTE: Wrap the bound commands in a ZLE widget to use `bindkey` rather than
+  # `bindkey -s`, thus preventing the command string from being echoed onto the
+  # screen.
+  _xeo_update_extra_env_widget() {
+    if xeo-util "$WIDGET" </dev/tty; then
+      case "$WIDGET" in
+        switch-vim-bg)
+          . "${XEO_SH_EXTRA_ENV_FILE}"
+          ;;
+      esac
+    fi
+    printf '\033[1A' >/dev/tty
+    zle -I
+  }
+
   # Switch the theme mode between 'dark' and 'light' for some CLI/TUI
   # applications to match the terminal background.
-  z4x bindkey -s '\C-uxeo-util switch-theme-mode\n' 'Ctrl+X Ctrl+A'
+  zle -N switch-theme-mode _xeo_update_extra_env_widget
+  z4x bindkey switch-theme-mode 'Ctrl+X Ctrl+A'
+
   # Switch the background style between 'dark' and 'light' for Vim/Neovim.
-  z4x bindkey -s '\C-uxeo-util switch-vim-bg && . "${XEO_SH_EXTRA_ENV_FILE}"\n' 'Ctrl+X Ctrl+B'
+  zle -N switch-vim-bg _xeo_update_extra_env_widget
+  z4x bindkey switch-vim-bg 'Ctrl+X Ctrl+B'
 fi
 # }}}
 
