@@ -72,9 +72,18 @@ switch_foot_theme() {
 
   if [ -n "${!_envvar:-}" ]; then
     if [ -f "${FOOT_CONFIG_DIR}/themes/${!_envvar}.ini" ]; then
-      [ "$(readlink "${_curr_theme_file}")" != "themes/${!_envvar}.ini" ] \
-        && ln -sf "themes/${!_envvar}.ini" "${_curr_theme_file}" \
-        && pkill -u "${EUID}" -f -SIGUSR2 'foot --server'
+      [ "$(readlink "${_curr_theme_file}")" == "themes/${!_envvar}.ini" ] \
+        || ln -sf "themes/${!_envvar}.ini" "${_curr_theme_file}" \
+        || return $?
+        case "$1" in
+          DARK)
+            sig='-SIGUSR1'
+            ;;
+          LIGHT)
+            sig='-SIGUSR2'
+            ;;
+        esac
+        pkill -u "${EUID}" -f "${sig}" 'foot --server'
     else
       app_say_err 'foot' "invalid theme \e[1m${!_envvar}\e[0m"
     fi
