@@ -66,9 +66,9 @@ z4x init || return
 if [[ -v commands[xeo-util] ]]; then
   # Switch the theme mode between 'dark' and 'light' for some CLI/TUI
   # applications to match the terminal background.
-  z4x bindkey -s "\C-uxeo-util switch-theme-mode\n" 'Ctrl+X Ctrl+A'
+  z4x bindkey -s '\C-uxeo-util switch-theme-mode\n' 'Ctrl+X Ctrl+A'
   # Switch the background style between 'dark' and 'light' for Vim/Neovim.
-  z4x bindkey -s "\C-uxeo-util switch-vim-bg\n" 'Ctrl+X Ctrl+B'
+  z4x bindkey -s '\C-uxeo-util switch-vim-bg && . "${XEO_SH_EXTRA_ENV_FILE}"\n' 'Ctrl+X Ctrl+B'
 fi
 # }}}
 
