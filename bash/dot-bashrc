@@ -127,19 +127,19 @@ fi
 # Bash configuration that does not automatically load completions.
 case "${OSTYPE}" in
   darwin*)
-    # Source completion definition files from packages installed via `brew`.
-    if [[ -d "${HOMEBREW_PREFIX}/etc/bash_completion.d" ]]; then
-      for f in "${HOMEBREW_PREFIX}/etc/bash_completion.d"/*; do
-        . "${f}"
-      done
-    fi
-
-    # Source manually installed completion definition files.
-    for d in '/usr/local/share/bash-completion/completions' \
-        "${XDG_DATA_HOME:-${HOME}/.local/share}/bash-completion/completions"; do
+    # INFO:
+    # - /opt/pkg/share/bash-completion/completions for pkgsrc packages
+    # - /opt/local/share/bash-completion/completions for MacPorts packages
+    for d in \
+      '/opt/pkg/share/bash-completion/completions' \
+      '/opt/local/share/bash-completion/completions' \
+      "${HOMEBREW_PREFIX:+${HOMEBREW_PREFIX}/etc/bash_completion.d}" \
+      "${HOMEBREW_PREFIX:+${HOMEBREW_PREFIX}/share/bash-completion/completions}" \
+      '/usr/local/share/bash-completion/completions' \
+      "${XDG_DATA_HOME:-${HOME}/.local/share}/bash-completion/completions"; do
       if [[ -d "${d}" ]]; then
         for f in "${d}"/*; do
-          . "${f}"
+          [[ -f "${f}" && -s "${f}" ]] && . "${f}"
         done
       fi
     done
