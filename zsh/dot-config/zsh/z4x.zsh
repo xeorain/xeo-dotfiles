@@ -80,6 +80,8 @@ fpath=(
   $HOME/.local/share/zsh/site-functions(-/N)
   ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/zsh/site-functions}(-/N)
   /opt/homebrew/share/zsh/site-functions(-/N)
+  /opt/local/share/zsh/site-functions(-/N)
+  /opt/pkg/share/zsh/site-functions(-/N)
   $fpath
   $ZDOTDIR/z4x-functions)
 
