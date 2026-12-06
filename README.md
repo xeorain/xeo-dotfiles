@@ -229,10 +229,65 @@ Installed via distro package manager:
   > to the [mineiro/hyprland] COPR. Currently, the latest version of `satty` is
   > only available in some hyprland COPR (e.g., [nett00n/hyprland]), which means
   > that you will have to fetch the metadata for all the packages in a hyprland
-  > COPR even if you are not using them. It is currently recommended to obtain
-  > the pre-built binary directly from the [official
-  > repository](https://github.com/Satty-org/Satty/releases) and install it
-  > manually.
+  > COPR even if you are not using them. Additionally, the RPM package for a
+  > Rust application may lack assets like man pages, shell completion files,
+  > desktop file, or systemd units.
+
+  For Fedora 45, it is currently recommended to obtain the pre-built binary
+  directly from the [official repository] and install it manually.
+
+  <details>
+  <summary><strong>A reference script script for manually installing Satty</strong></summary>
+
+  ```sh
+  # Download the pre-built binary archive for v0.23.0
+  curl -L https://github.com/Satty-org/Satty/releases/download/v0.23.0/satty-x86_64-unknown-linux-gnu.tar.gz \
+       -o satty-v0.23.0-x86_64-unknown-linux-gnu.tar.gz
+
+  # Create installation directories
+  sudo mkdir -p /usr/local/bin \
+    /usr/local/share/bash-completion/completions \
+    /usr/local/share/zsh/site-functions \
+    /usr/local/share/man/man1 \
+    /usr/local/share/applications \
+    /usr/local/share/icons/hicolor/scalable/apps
+
+  # Install binary executable
+  sudo tar -C /usr/local/bin --strip-components=1 -zxvf \
+    satty-v0.23.0-x86_64-unknown-linux-gnu.tar.gz ./satty
+  # Install man page
+  sudo tar -C /usr/local/share/man/man1 --strip-components=2 -zxvf \
+    satty-v0.23.0-x86_64-unknown-linux-gnu.tar.gz ./man/satty.1
+  # Install Zsh completion file
+  sudo tar -C /usr/local/share/zsh/site-functions --strip-components=2 -zxvf \
+    satty-v0.23.0-x86_64-unknown-linux-gnu.tar.gz ./completions/_satty
+  # Install Bash completion file
+  sudo tar -C /usr/local/share/bash-completion/completions --strip-components=2 -zxvf \
+    satty-v0.23.0-x86_64-unknown-linux-gnu.tar.gz ./completions/satty.bash
+  sudo mv /usr/local/share/bash-completion/completions/satty{.bash,}
+  # Install desktop file
+  sudo tar -C /usr/local/share/applications --strip-components=1 -zxvf \
+    satty-v0.23.0-x86_64-unknown-linux-gnu.tar.gz ./satty.desktop
+  # Install icon
+  sudo tar -C /usr/local/share/icons/hicolor/scalable/apps/ --strip-components=2 -zxvf \
+    satty-v0.23.0-x86_64-unknown-linux-gnu.tar.gz ./assets/satty.svg
+
+  # Change ownership of all installed files
+  sudo chown root:root \
+    /usr/local/bin/satty \
+    /usr/local/share/man/man1/satty.1 \
+    /usr/local/share/zsh/site-functions/_satty \
+    /usr/local/share/bash-completion/completions/satty \
+    /usr/local/share/applications/satty.desktop \
+    /usr/local/share/icons/hicolor/scalable/apps/satty.svg
+
+  # Compress the man page
+  sudo gzip /usr/local/share/man/man1/satty.1
+  ```
+
+  </details>
+
+  [official repository]: https://github.com/Satty-org/Satty/releases
 
 - Debian/Ubuntu
 
