@@ -176,8 +176,7 @@ Installed via distro package manager:
   golang-etcd-bbolt, i3status-rust, mpd, mpc, pipewire-utils, sway, swaylock
   ```
 
-  The `i3status-rust` is provided by the COPR repo:
-  [atim/i3status-rust](https://copr.fedorainfracloud.org/coprs/atim/i3status-rust)
+  The `i3status-rust` is provided by the [atim/i3status-rust] COPR.
 
   > [!NOTE]
   > `golang-etcd-bbolt` is no longer available in Fedora 45, install Go (ensure
@@ -215,21 +214,25 @@ Installed via distro package manager:
 - Fedora
 
   ```
-  dunst, gpu-screen-recorder, jq, kanshi, lxqt-policykit, mpd, mpc, satty sway,
+  dunst, gpu-screen-recorder, jq, kanshi, lxqt-policykit, mpd, mpc, satty, sway,
   swaybg, swayidle, swaylock, udiskie, wiremix
   ```
 
-  The `gpu-screen-recorder` package is provided by the COPR repo:
-  [brycensranch/gpu-screen-recorder-git](https://copr.fedorainfracloud.org/coprs/brycensranch/gpu-screen-recorder-git/)
+  The `gpu-screen-recorder` package is provided by the
+  [brycensranch/gpu-screen-recorder-git] COPR.
 
-  The `satty` package is provided by the COPR repo:
-  [mineiro/satty](https://copr.fedorainfracloud.org/coprs/mineiro/satty) (not
-  applicable to Fedora 45)
+  The `satty` package is provided by the [mineiro/satty] COPR (only for Fedora
+  44, 43 and 42).
 
   > [!NOTE]
-  > For Fedora 45, download the pre-built binary from
-  > <https://github.com/Satty-org/Satty/releases> and install it manually.
-
+  > The `mineiro/satty` COPR has been abandoned, with the `satty` package moved
+  > to the [mineiro/hyprland] COPR. Currently, the latest version of `satty` is
+  > only available in some hyprland COPR (e.g., [nett00n/hyprland]), which means
+  > that you will have to fetch the metadata for all the packages in a hyprland
+  > COPR even if you are not using them. It is currently recommended to obtain
+  > the pre-built binary directly from the [official
+  > repository](https://github.com/Satty-org/Satty/releases) and install it
+  > manually.
 
 - Debian/Ubuntu
 
@@ -364,3 +367,9 @@ Third-party plugins as Git submodules:
 [Swayimg]: https://github.com/artemsen/swayimg
 [wiremix]: https://crates.io/crates/wiremix
 [deb.griffo.io]: https://deb.griffo.io/
+
+[atim/i3status-rust]: https://copr.fedorainfracloud.org/coprs/atim/i3status-rust
+[brycensranch/gpu-screen-recorder-git]: https://copr.fedorainfracloud.org/coprs/brycensranch/gpu-screen-recorder-git
+[mineiro/satty]: https://copr.fedorainfracloud.org/coprs/mineiro/satty
+[mineiro/hyprland]: https://copr.fedorainfracloud.org/coprs/mineiro/hyprland
+[nett00n/hyprland]: https://copr.fedorainfracloud.org/coprs/nett00n/hyprland
