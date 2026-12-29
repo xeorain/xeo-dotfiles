@@ -39,7 +39,6 @@ return {
   "xeovim.plugins.extras.util.dot", -- treesitter, lsp, linter for some dotfiles
   --"xeovim.plugins.extras.util.im-select", -- input method auto-switch (useful for CJK users)
   "xeovim.plugins.extras.util.mini-hipatterns", -- highlight hex color code
-  --"xeovim.plugins.extras.util.mkdnflow", -- a Markdown-based note-taking and workflow assistant
 
   --- Image support in Neovim
   ---
