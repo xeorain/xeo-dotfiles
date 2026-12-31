@@ -78,15 +78,15 @@ switch_foot_theme() {
       [ "$(readlink "${_curr_theme_file}")" == "themes/${!_envvar}.ini" ] \
         || ln -sf "themes/${!_envvar}.ini" "${_curr_theme_file}" \
         || return $?
-        case "$1" in
-          DARK)
-            sig='-SIGUSR1'
-            ;;
-          LIGHT)
-            sig='-SIGUSR2'
-            ;;
-        esac
-        pkill -u "${EUID}" -f "${sig}" 'foot --server'
+      case "$1" in
+        DARK)
+          sig='-SIGUSR1'
+          ;;
+        LIGHT)
+          sig='-SIGUSR2'
+          ;;
+      esac
+      pkill -u "${EUID}" -f "${sig}" 'foot --server'
     else
       app_say_err 'foot' "invalid theme \e[1m${!_envvar}\e[0m"
       return 1
@@ -135,7 +135,28 @@ switch_kitty_theme() {
   local _envvar="KITTY_THEME_$1"
 
   if [ -n "${!_envvar:-}" ]; then
-    if ! kitty +kitten themes --config-file-name='theme-loader.conf' "${!_envvar}"; then
+    # Check if the current shell is running in kitty (i.e., `KITTY_WINDOW_ID` is
+    # non-empty).
+    local _reload_in
+    if [ -n "${KITTY_WINDOW_ID:-}" ]; then
+      _reload_in='all'
+    else
+      _reload_in='none'
+    fi
+
+    # NOTE: when `--reload-in` is 'parent' (default) or 'all', this command
+    # communicates with the current terminal (/dev/tty) via escape sequences
+    # (APC/OSC) to instruct kitty to reload colors across its windows. If the
+    # current terminal is not kitty, it will not respond to kitty's reload
+    # escape codes, causing the command to hang waiting for a reply from
+    # /dev/tty until a timeout.
+    # When `--reload-in=none` is applied, it only updates `theme-loader.conf`
+    # without telling kitty to reload the theme palette at all, preventing the
+    # current terminal from hanging.
+    if ! kitty +kitten themes \
+        --reload-in="${_reload_in}" \
+        --config-file-name='theme-loader.conf' \
+        "${!_envvar}" </dev/null; then
       app_say_err 'kitty' "invalid theme \e[1m${!_envvar}\e[0m"
       return 1
     fi
