@@ -49,7 +49,7 @@ function M.load(opts)
   -- Prepare installation mode
   local xeovim_install_mode = opts.xeovim_install_mode or "remote"
 
-  local xeovim_spec_ver = xeovim_install_mode ~= "dev" and "*" or false
+  local xeovim_spec_ver = type(opts.xeovim_version) == "string" and opts.xeovim_version or false
   local xeovim_spec_dev = xeovim_install_mode == "dev"
   local xeovim_spec_shorthand, xeovim_spec_url
 
@@ -101,8 +101,7 @@ function M.load(opts)
         opts = {
           --- A string of a color scheme name or a function that loads a color
           --- scheme to override the XeoVim default color scheme.
-          ---@type string|fun()|nil
-          --colorscheme = "tokyonight",
+          -- colorscheme = "tokyonight", ---@type string|fun()|nil
         },
       },
       -- Import custom plugin specs

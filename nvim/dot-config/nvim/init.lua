@@ -33,8 +33,12 @@ require("config.bootstrap").load({
   ---   directory
   --- * "remote": Clone XeoVim from a remote repository (Github)
   ---
-  ---@type "dev" | "local" | "remote"
-  xeovim_install_mode = "remote"
+  ---@type "dev"|"local"|"remote"
+  xeovim_install_mode = "remote",
+  ---@type false|string
+  --- * false: latest git commit
+  --- * "*": latest stable release
+  xeovim_version = false,
   -- Use the `lazy` table to extend settings for lazy.nvim.
   -- See https://lazy.folke.io/configuration
   --lazy = {},
